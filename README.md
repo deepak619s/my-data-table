@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dynamic Data Table Manager
 
-## Getting Started
+## Overview
 
-First, run the development server:
+A Dynamic Data Table Manager built with Next.js (App Router), Redux Toolkit, Material UI, and TypeScript. This implements required features for a frontend interview assignment: dynamic columns, sorting, global search, pagination, CSV import/export, inline editing and a theme toggle.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Table with default columns: Name, Email, Age, Role
+- Sorting per column (ASC/DESC)
+- Global search across all fields (debounced)
+- Client-side pagination (10 rows/page)
+- Manage Columns modal (add, show/hide columns)
+- Persist column visibility and state using redux-persist (localStorage)
+- Import CSV (PapaParse) with basic validation and error alerts
+- Export CSV (visible columns only) via FileSaver
+- Inline editing (double-click). Buffered edits + Save All / Cancel All
+- Row actions: Edit, Delete (with confirmation)
+- Theme toggle (Light / Dark), persisted to localStorage
+- Responsive layout
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quick start
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. `npm install`
+2. `npm run dev`
+3. Open http://localhost:3000
 
-## Learn More
+## Extensions you can add
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Column drag-and-drop reordering (react-beautiful-dnd)
+- More robust CSV header mapping/validation
+- Unit tests for Redux slice and components
